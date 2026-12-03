@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Illuminate\Support\Str;
 
 class RegisteredUserController extends Controller
 {
@@ -31,17 +32,25 @@ class RegisteredUserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.Usuario::class],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'nombre' => ['required', 'string', 'max:255'],
+            'apellidos' => ['string', 'max:255'],
+            'dni' => ['required', 'string', 'unique:'.Usuario::class, 'size:9'],
+            'correo' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.Usuario::class],
+            'contrasena' => ['required', 'confirmed', Rules\Password::defaults()],
+            'rol' => ['required', 'string', 'in:USUARIO,GESTOR,ADMINISTRADOR'],
+            'id_taller' =>  'uuid',
         ]);
 
         $user = Usuario::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
+            'id' => (string) Str::uuid(),
+            'nombre' => $request->nombre,
+            'apellidos' => $request->apellidos,
+            'dni' => $request->dni,
+            'correo' => $request->correo,
+            'contrasena' => Hash::make($request->contrasena),
+            'rol' => $request->rol,
+            'id_taller' => $request->id_taller,
         ]);
-
 
         event(new Registered($user));
 

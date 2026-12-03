@@ -11,12 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+        Schema::create('usuarios', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->string('nombre');
+            $table->string('apellidos')->nullable();
+            $table->char('dni', length: 9)->unique();
+            $table->string('correo')->unique();
+            $table->string('contrasena');
+            $table->enum('rol', ['USUARIO', 'GESTOR', 'ADMINISTRADOR'])->default('USUARIO');
+            $table->timestamp('fecha_verificacion_correo')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
@@ -28,9 +31,10 @@ return new class extends Migration
         });
 
         Schema::create('sessions', function (Blueprint $table) {
-            $table->string('id')->primary();
+            $table->uuid('id')->primary();
             $table->foreignId('user_id')->nullable()->index();
-            $table->string('ip_address', 45)->nullable();
+            // $table->string('ip_address', 45)->nullable();
+            $table->ipAddress('ip_address')->nullable();
             $table->text('user_agent')->nullable();
             $table->longText('payload');
             $table->integer('last_activity')->index();
