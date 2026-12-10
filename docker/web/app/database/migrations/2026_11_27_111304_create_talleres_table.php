@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('nombre');
             $table->time('hora_apertura');
             $table->time('hora_cierre');
-            $table->set('dias_abiertos', ['LUNES', 'MARTES', 'MIÉRCOLES', 'JUEVES', 'VIERNES', 'SÁBADO', 'DOMINGO']);
+            $table->json('dias_abiertos');
             $table->unsignedInteger('telefono_contacto');
             $table->string('correo_contacto')->nullable();
             $table->tinyText('url_ubicacion')->nullable();

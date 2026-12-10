@@ -12,7 +12,7 @@ services:
 
     volumes:
       - ./certs:/etc/letsencrypt
-      - ./dynu-credentials.ini:/root/dynu-credentials.ini:ro
+      - ./config/dynu-credentials.ini:/root/dynu-credentials.ini:ro
 
     networks:
       - web_network

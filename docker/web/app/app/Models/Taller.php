@@ -16,5 +16,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Taller extends Model
 {
-    //
+    protected function casts(): array
+    {
+        return [
+            'dias_abiertos' => 'array',
+        ];
+    }
 }
