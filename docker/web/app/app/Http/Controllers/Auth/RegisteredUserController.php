@@ -37,8 +37,8 @@ class RegisteredUserController extends Controller
             'dni' => ['required', 'string', 'unique:'.Usuario::class, 'size:9'],
             'correo' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.Usuario::class],
             'contrasena' => ['required', 'confirmed', Rules\Password::defaults()],
-            'rol' => ['required', 'string', 'in:USUARIO,GESTOR,ADMINISTRADOR'],
-            'id_taller' =>  'uuid',
+            // 'rol' => ['required', 'string', 'in:USUARIO,GESTOR,ADMINISTRADOR'],
+            // 'id_taller' =>  'uuid',
         ]);
 
         $user = Usuario::create([
@@ -48,8 +48,8 @@ class RegisteredUserController extends Controller
             'dni' => $request->dni,
             'correo' => $request->correo,
             'contrasena' => Hash::make($request->contrasena),
-            'rol' => $request->rol,
-            'id_taller' => $request->id_taller,
+            // 'rol' => $request->rol,
+            // 'id_taller' => $request->id_taller,
         ]);
 
         event(new Registered($user));

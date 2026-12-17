@@ -45,4 +45,9 @@ class Usuario extends Authenticatable
             'contrasena' => 'hashed',
         ];
     }
+
+    public function getAuthPasswordName(): string
+    {
+        return 'contrasena';
+    }
 }
