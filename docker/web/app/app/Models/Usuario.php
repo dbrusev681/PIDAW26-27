@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
 #[Fillable([
     'nombre',
@@ -28,8 +29,10 @@ use Illuminate\Notifications\Notifiable;
 class Usuario extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasUuids;
 
+    protected $table = 'usuarios';
+    
     /**
      * Get the attributes that should be cast.
      *

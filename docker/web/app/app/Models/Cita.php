@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
 #[Fillable([
     'fecha_cita',
@@ -12,5 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Cita extends Model
 {
-    //
+    use HasUuids;
+
+    protected $table = 'citas';
 }

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
 #[Fillable([
     'nombre',
@@ -16,6 +17,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Taller extends Model
 {
+    use HasUuids;
+
+    protected $table = 'talleres';
+
     protected function casts(): array
     {
         return [
